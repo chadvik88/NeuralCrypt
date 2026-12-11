@@ -101,62 +101,35 @@ This gives insight into how the model assigns importance to each ciphertext char
 ## Sample Screenshots (Real data ones are proprietary)
 
 <p align="center">
-  <img src="/images/neurl2.png" width="450"/>
-  <img src="/images/neurl.png" width="450"/>
+  <img src="images/neurl2.png" width="450"/>
+  <img src="images/neurl.png" width="450"/>
 </p>
 
-## Sample Runs
------------------------------------------------------------------------
-| Cipher Type     | Ciphertext       | Predicted Plaintext | Accuracy |
-|-----------------|-----------------|----------------------|----------|
-| Substitution    | QEB NRFZH YOLTK | THE QUICK BROWN      | 92%      |
-| Transposition   | TEH RCIUK BOWNF | THE QUICK BROWN      | 88%      |
-| Polyalphabetic  | LXFOP VEFRNHR   | ATTACK AT DAWN       | 90%      |
------------------------------------------------------------------------
+## What to run
 
-
-## Installation
+Training and evaluation live in the notebooks, not in root-level scripts. Open them from `ai-cryptanalyst` so `src.cipher_utils` imports.
 
 ```bash
-# Clone repository
-git clone https://github.com/yourusername/NeuralCrypt.git
+git clone https://github.com/chadvik88/NeuralCrypt.git
 cd NeuralCrypt
-
-# Virtual environment
 python -m venv venv
 source venv/bin/activate  # Linux/macOS
 venv\Scripts\activate     # Windows
-
-# Install dependencies
 pip install -r requirements.txt
+cd ai-cryptanalyst
+jupyter notebook notebooks/01_data_generation.ipynb
 ```
 
-## Usage
+| Notebook | What it does |
+| --- | --- |
+| `notebooks/01_data_generation.ipynb` | Builds the cipher corpus with `src/cipher_utils/classical.py` |
+| `notebooks/02_cipher_classifier.ipynb` | Trains the cipher classifier |
+| `notebooks/03_decryptor_models.ipynb` | Trains the decryptor and prints edit-distance and WER |
 
-### Train cipher classifier
-```
-python train_classifier.py --dataset ./data
-```
+There is no `train_classifier.py`, `train_decryptor.py`, or `decrypt.py`. Accuracy numbers belong in the notebook output. This README does not quote a score the notebooks are not re-run to produce.
 
-#### Train decryption model
-```
-python train_decryptor.py --dataset ./data
-```
-
-#### Hybrid decryption on ciphertext
-```
-python decrypt.py --input "QEB NRFZH YOLTK" --cipher_type "substitution"
-```
+`ai-cryptanalyst/requirements.txt` is a full environment freeze from the machine that trained the notebooks. `requirements.txt` at the repo root is the short list the notebooks import.
 
 ## Evaluation
 
-- Decryption accuracy – percentage of correctly recovered characters
-- Normalized edit distance – character-level error metric
-- BLEU score – sequence similarity measure
-- Confusion matrices – insight into misclassifications
-
-## Optional Enhancements
-
-- Attention heatmaps for model interpretability
-- Benchmark tables for accuracy vs key length or noise levels
-- Interactive Jupyter notebooks for hands-on analysis
+`03_decryptor_models.ipynb` prints word error rate (`jiwer`) and edit distance. Re-run that notebook for the numbers. This repository does not ship a separate evaluation script.
