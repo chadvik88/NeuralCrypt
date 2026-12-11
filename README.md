@@ -126,7 +126,14 @@ jupyter notebook notebooks/01_data_generation.ipynb
 | `notebooks/02_cipher_classifier.ipynb` | Trains the cipher classifier |
 | `notebooks/03_decryptor_models.ipynb` | Trains the decryptor and prints edit-distance and WER |
 
-There is no `train_classifier.py`, `train_decryptor.py`, or `decrypt.py`. Accuracy numbers belong in the notebook output. This README does not quote a score the notebooks are not re-run to produce.
+Classical cracking does not need the notebooks:
+
+```bash
+python decrypt.py --input "QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV"
+python train_classifier.py
+```
+
+`decrypt.py` cracks a Caesar cipher or a short Vigenere key from English letter frequencies. `train_classifier.py` prints the accuracy of an index-of-coincidence classifier on synthetic Caesar and Vigenere text. The neural notebooks are still the GPU path: TensorFlow uses CUDA when a GPU is visible.
 
 `ai-cryptanalyst/requirements.txt` is a full environment freeze from the machine that trained the notebooks. `requirements.txt` at the repo root is the short list the notebooks import.
 
