@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+tensorflow>=2.16
+scikit-learn>=1.5
+matplotlib>=3.8
+tokenizers>=0.20
+jiwer>=3.0
+editdistance>=0.8
+jupyter>=1.1
